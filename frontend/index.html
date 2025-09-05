@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>KittyCheck - Dosis Recomendada</title>
+</head>
+<body>
+  <h1>KittyCheck 🐱</h1>
+  <form id="dosisForm">
+    <label>Peso del gato (g):</label>
+    <input type="number" id="peso" required><br><br>
+
+    <label>Desparasitante:</label>
+    <select id="desparasitante">
+      <option value="Ivermectina 1%">Ivermectina 1%</option>
+      <option value="Fenbendazol">Fenbendazol</option>
+      <option value="Pyrantel">Pyrantel</option>
+      <option value="Praziquantel">Praziquantel</option>
+      <option value="Milbemicina">Milbemicina</option>
+    </select><br><br>
+
+    <button type="submit">Calcular dosis</button>
+  </form>
+
+  <h2>Resultado:</h2>
+  <pre id="resultado"></pre>
+
+  <script>
+    document.getElementById("dosisForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const peso = document.getElementById("peso").value;
+      const desparasitante = document.getElementById("desparasitante").value;
+
+      const resp = await fetch("/api/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ peso_gramos: parseFloat(peso), desparasitante })
+      });
+
+      const data = await resp.json();
+      document.getElementById("resultado").textContent = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>
